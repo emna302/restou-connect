@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="120" y1="0" x2="990" y2="310" gradientUnits="userSpaceOnUse"><stop stop-color="#56338f"/><stop offset=".48" stop-color="#b46bcd"/><stop offset="1" stop-color="#f0a2be"/></linearGradient>
+    <linearGradient id="building" x1="470" y1="108" x2="470" y2="290" gradientUnits="userSpaceOnUse"><stop stop-color="#f7eaff"/><stop offset="1" stop-color="#c5a6e8"/></linearGradient>
+    <linearGradient id="glass" x1="400" y1="147" x2="775" y2="258" gradientUnits="userSpaceOnUse"><stop stop-color="#9872c7"/><stop offset="1" stop-color="#644f9b"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1100v300H0z"/>
+  <circle cx="870" cy="66" r="39" fill="#ffe2bc" opacity=".8"/>
+  <path d="M0 201c171-42 262-28 405 10s273 31 405-7 214-34 290-8v104H0z" fill="#41336e" opacity=".35"/>
+  <g fill="#342e58" opacity=".55"><path d="M74 208h26v92H74zM52 231l35-39 35 39H52zM875 211h22v89h-22zM858 232l28-34 28 34zM1011 218h20v82h-20zM995 237l26-32 26 32z"/></g>
+  <g stroke="#594577" stroke-width="8" stroke-linecap="round"><path d="M172 237v-83m0 0c-39-5-55-23-63-45 32 2 51 16 63 45m0-1c11-37 34-56 67-62-6 27-25 50-67 62m0-2c-2-34 11-59 35-81 10 25 7 51-35 81"/></g>
+  <g stroke="#594577" stroke-width="7" stroke-linecap="round"><path d="M947 247v-72m0 0c-32-3-45-18-51-36 26 2 41 13 51 36m0-1c10-31 28-46 55-51-5 22-20 41-55 51"/></g>
+  <path d="M326 139h453v161H326z" fill="url(#building)"/>
+  <path d="M300 139h504l-45-42H344z" fill="#f3e7fb"/>
+  <path d="M348 162h409v12H348z" fill="#fff" opacity=".7"/>
+  <path d="M346 185h412v72H346z" fill="url(#glass)"/>
+  <path d="M363 188v66m50-66v66m51-66v66m51-66v66m51-66v66m51-66v66m51-66v66m51-66v66m51-66v66" stroke="#f3e7fb" stroke-width="5" opacity=".78"/>
+  <path d="M318 257h470v12H318z" fill="#f4e7fc"/>
+  <path d="M476 107V62h153v45" stroke="#fff1ff" stroke-width="7"/>
+  <path d="M529 82h47" stroke="#fff1ff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M0 282c198-27 313-10 457 4 213 21 395-31 643-1v15H0z" fill="#352752" opacity=".42"/>
+</svg>

@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package tn.fstsbz.restou.grpc;
+
+option java_multiple_files = true;
+option java_package = "tn.fstsbz.restou.grpc";
+option java_outer_classname = "RestoUProto";
+
+// Service gRPC dedie a l'application Etudiant (Variante V1).
+service EtudiantService {
+  // Consultation unaire du solde et du compteur de tickets du jour.
+  rpc ConsulterSolde(ConsulterSoldeRequest) returns (SoldeResponse);
+
+  // Achat unaire d'un ticket (0,200 DT) protege "au plus une fois" par request_id (UUID).
+  rpc AcheterTicket(AcheterTicketRequest) returns (AcheterTicketResponse);
+
+  // Flux serveur temps reel des menus publies par le gestionnaire.
+  rpc SuivreMenus(SuivreMenusRequest) returns (stream MenuNotification);
+}
+
+message ConsulterSoldeRequest {
+  string id_carte = 1;
+}
+
+message SoldeResponse {
+  string id_carte = 1;
+  string nom_etudiant = 2;
+  double solde_dt = 3;
+  int32 tickets_achetes_jour = 4;
+  int32 tickets_disponibles = 5;
+  int32 lmax = 6;
+  bool alerte_solde_faible = 7;
+  double seuil_alerte_dt = 8;
+}
+
+message AcheterTicketRequest {
+  string id_carte = 1;
+  // UUID unique genere par le client pour garantir la semantique "au plus une fois" (A5).
+  string request_id = 2;
+}
+
+message AcheterTicketResponse {
+  string id_carte = 1;
+  string request_id = 2;
+  string id_vente = 3;
+  double solde_apres_dt = 4;
+  int32 tickets_achetes_jour = 5;
+  int32 tickets_disponibles = 6;
+  int32 lmax = 7;
+  bool alerte_solde_faible = 8;
+  bool deja_traite = 9;
+  string message = 10;
+}
+
+message SuivreMenusRequest {
+  string id_etudiant = 1;
+}
+
+message MenuNotification {
+  string date_jour = 1;
+  string entree = 2;
+  string plat_principal = 3;
+  string dessert = 4;
+  string horodatage_publication = 5;
+}

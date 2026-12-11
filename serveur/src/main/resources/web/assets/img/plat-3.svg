@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <defs><linearGradient id="cloth" x1="0" y1="0" x2="360" y2="220"><stop stop-color="#d6e7d2"/><stop offset="1" stop-color="#9fbea4"/></linearGradient><linearGradient id="fish" x1="105" y1="80" x2="232" y2="154"><stop stop-color="#f5c27b"/><stop offset="1" stop-color="#cf8958"/></linearGradient></defs>
+  <path fill="url(#cloth)" d="M0 0h360v220H0z"/><path d="M0 35h360M0 185h360" stroke="#fff" stroke-width="9" opacity=".15"/>
+  <ellipse cx="181" cy="112" rx="132" ry="79" fill="#fff"/><ellipse cx="181" cy="112" rx="108" ry="59" fill="#f8f3e9"/>
+  <path d="M100 121c17-37 47-58 91-50 20 4 32 14 41 29l-18 25c-29 20-67 30-114 19Z" fill="url(#fish)"/><path d="M117 112c33-16 66-24 103-21m-83 43c22-20 45-35 77-46" stroke="#fff0cf" stroke-width="4" stroke-linecap="round"/><circle cx="215" cy="94" r="3" fill="#533c32"/>
+  <g fill="#68a66d"><path d="M263 82c19-20 36-2 23 15-9 13-19 20-32 19-7-13-2-25 9-34Z"/><path d="M277 121c15-12 31 1 21 15-10 14-24 21-38 15-2-12 5-23 17-30Z"/><path d="M246 134c-4-20 16-28 27-13 7 10 8 21 4 32-14 3-27-5-31-19Z"/></g>
+  <g fill="#f2bc4c"><circle cx="283" cy="99" r="7"/><circle cx="255" cy="111" r="6"/></g><path d="M128 153c17 5 35 4 51-2" stroke="#d2c2a8" stroke-width="2" stroke-linecap="round"/>
+</svg>

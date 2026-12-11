@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <defs><linearGradient id="wood" x1="0" y1="0" x2="360" y2="220"><stop stop-color="#f8dfc7"/><stop offset="1" stop-color="#dfa885"/></linearGradient><linearGradient id="rice" x1="145" y1="60" x2="255" y2="155"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#e6d6b7"/></linearGradient></defs>
+  <path fill="url(#wood)" d="M0 0h360v220H0z"/><path d="M0 26h360M0 74h360M0 122h360M0 170h360" stroke="#cf9473" stroke-width="2" opacity=".28"/>
+  <ellipse cx="180" cy="114" rx="131" ry="78" fill="#fff" opacity=".9"/><ellipse cx="180" cy="111" rx="111" ry="60" fill="#f3e8d8"/>
+  <path d="M81 112c0-22 20-40 47-40 25 0 40 14 42 36 2 24-19 42-46 40-27-1-43-15-43-36Z" fill="#c7743d"/><path d="M94 91c15 14 36 26 62 37m-60-8c19 0 37 7 55 18m-39-62c8 21 24 38 43 50" stroke="#713e2e" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="218" cy="112" rx="43" ry="39" fill="url(#rice)"/><g fill="#fff"><circle cx="200" cy="98" r="3"/><circle cx="219" cy="91" r="3"/><circle cx="235" cy="104" r="3"/><circle cx="207" cy="119" r="3"/><circle cx="227" cy="127" r="3"/></g>
+  <g fill="#63a86c"><circle cx="278" cy="83" r="14"/><circle cx="294" cy="98" r="12"/><circle cx="273" cy="111" r="12"/></g><g fill="#df6656"><circle cx="276" cy="141" r="9"/><circle cx="299" cy="128" r="8"/></g>
+</svg>

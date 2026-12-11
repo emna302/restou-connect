@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100d1c">
+    <title>RestoU Connect — Smart Campus Dining</title>
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/polish.css">
+    <link rel="stylesheet" href="/css/decor.css">
+    <script src="/js/chart.umd.min.js" defer></script>
+    <script src="/js/qrcode.min.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/decor.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" data-page-link="overview" aria-label="RestoU Connect, accueil">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><use href="/assets/icons/icon-sprite.svg#chef-logo"/></svg>
+            </span>
+            <span><strong>RestoU <b>Connect</b></strong><small>Smart Campus Dining</small></span>
+        </a>
+        <div class="nav-caption">ESPACE</div>
+        <nav class="side-nav" aria-label="Navigation principale">
+            <button class="nav-item active" data-page="overview"><span class="nav-icon"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#overview"/></svg></span>Vue globale &amp; Logs</button>
+            <button class="nav-item" data-page="student"><span class="nav-icon"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#student"/></svg></span>Étudiant <small>gRPC</small></button>
+            <button class="nav-item" data-page="manager"><span class="nav-icon"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#manager"/></svg></span>Gestionnaire <small>RMI</small></button>
+            <button class="nav-item" data-page="turnstile"><span class="nav-icon"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#turnstile"/></svg></span>Tourniquet <small>TCP / UDP</small></button>
+            <button class="nav-item" data-page="loadtest"><span class="nav-icon"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#activity"/></svg></span>Test de charge <small>D4</small></button>
+        </nav>
+        <div class="nav-caption nav-caption-bottom">APPLICATION</div>
+        <nav class="side-nav">
+            <button class="nav-item" data-page="settings"><span class="nav-icon"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#settings"/></svg></span>Paramètres</button>
+            <button class="nav-item" data-page="about"><span class="nav-icon"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#info"/></svg></span>À propos</button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Changer le thème">
+            <span class="nav-icon"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#sun"/></svg></span><span id="theme-label">Mode clair</span><span class="toggle-track"><i></i></span>
+        </button>
+        <div class="profile">
+            <div class="avatar"><img src="/assets/img/avatar-yosra.svg" alt=""></div>
+            <div><strong>Yosra Elkamel</strong><small>Étudiante · FST SBZ</small></div>
+            <span class="profile-status" title="Profil actif"></span>
+        </div>
+    </aside>
+
+    <div class="main-column">
+        <header class="topbar">
+            <button id="menu-toggle" class="icon-button mobile-menu" type="button" aria-label="Ouvrir le menu"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#overview"/></svg></button>
+            <div class="breadcrumb"><span>FST Sidi Bouzid</span><i>/</i><strong id="page-title">Vue globale</strong></div>
+            <div class="top-actions">
+                <span id="server-status" class="server-status"><i></i><span>Vérification…</span></span>
+                <span class="version-chip">v1.0.0</span>
+                <div class="notification-wrap">
+                    <button id="notification-button" class="icon-button notification-button" type="button" aria-label="Notifications" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#bell"/></svg>
+                        <span id="notification-count" class="notification-count hidden">0</span>
+                    </button>
+                    <div id="notification-menu" class="notification-menu hidden">
+                        <div class="notification-heading"><strong>Alertes serveur</strong><button id="mark-read" class="text-button" type="button">Tout marquer lu</button></div>
+                        <div id="notification-list" class="notification-list"><p class="empty-note">Aucune alerte récente.</p></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <section id="page-overview" class="page active">
+                <div class="page-heading">
+                    <div><p class="eyebrow">TABLEAU DE BORD</p><h1>Vue globale</h1><p class="muted">L'activité de votre restaurant universitaire, en temps réel.</p></div>
+                    <span class="live-indicator"><i></i> Actualisé en direct</span>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card"><span class="stat-icon violet"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#card"/></svg></span><span class="stat-label">Cartes actives</span><strong id="stat-cards">—</strong><small>Cartes enregistrées</small><span class="stat-live">Données réelles</span><span class="stat-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></article>
+                    <article class="stat-card"><span class="stat-icon blue"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#ticket"/></svg></span><span class="stat-label">Tickets vendus</span><strong id="stat-tickets">—</strong><small>Aujourd'hui</small><span class="stat-live">Aujourd'hui</span><span class="stat-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></article>
+                    <article class="stat-card"><span class="stat-icon gold"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#coins"/></svg></span><span class="stat-label">Solde total</span><strong id="stat-balance">—</strong><small>Sur toutes les cartes</small><span class="stat-live">En direct</span><span class="stat-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></article>
+                    <article class="stat-card"><span class="stat-icon purple"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#users"/></svg></span><span class="stat-label">Étudiants actifs</span><strong id="stat-students">—</strong><small>Activité sur les 5 dernières min.</small><span class="stat-live">5 dernières min.</span><span class="stat-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></article>
+                </div>
+                <div class="content-grid overview-grid">
+                    <article class="surface chart-card">
+                        <div class="section-heading"><div><p class="eyebrow">TENDANCE</p><h2>Ventes des 7 derniers jours</h2></div><span class="chart-unit"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#sales"/></svg> DT / jour</span></div>
+                        <div class="chart-wrap"><canvas id="overview-chart" aria-label="Graphique des ventes journalières"></canvas></div>
+                    </article>
+                    <article class="surface menu-card">
+                        <div class="section-heading"><div><p class="eyebrow">AU MENU</p><h2>Menu du jour</h2></div><span class="menu-date" id="menu-date">Aujourd'hui</span></div>
+                        <div id="overview-menu" class="menu-content"><p class="empty-note">Aucun menu publié pour aujourd'hui.</p></div>
+                        <button class="link-button" type="button" data-page-link="manager">Voir plus · Gérer le menu <span>→</span></button>
+                    </article>
+                    <article class="surface turnstile-summary">
+                        <div class="section-heading"><div><p class="eyebrow">ACCÈS CAMPUS</p><h2>État des tourniquets</h2></div><span class="subtle">UDP · seuil 6 s</span></div>
+                        <div id="overview-turnstiles" class="turnstile-grid"></div>
+                    </article>
+                    <article class="surface activity-card">
+                        <div class="section-heading"><div><p class="eyebrow">EN DIRECT</p><h2>Activité récente</h2></div><span class="dot-label"><i></i> Flux actif</span></div>
+                        <div id="activity-feed" class="activity-feed"><p class="empty-note">Aucune activité enregistrée.</p></div>
+                    </article>
+                </div>
+                <article class="surface logs-card">
+                    <div class="section-heading log-heading">
+                        <div><p class="eyebrow">OBSERVABILITÉ</p><h2>Journaux du serveur</h2></div>
+                        <div class="log-actions"><span id="sse-status" class="connection-label"><i></i>Connexion en direct</span>
+                            <button id="pause-logs" class="small-button" type="button">Pause</button>
+                            <button id="clear-logs" class="small-button" type="button">Effacer</button>
+                        </div>
+                    </div>
+                    <div id="live-logs" class="log-box" aria-live="polite"><p class="empty-note">En attente d'événements serveur…</p></div>
+                </article>
+            </section>
+
+            <section id="page-student" class="page">
+                <div class="page-heading"><div><p class="eyebrow">SERVICE ÉTUDIANT · gRPC</p><h1>Mon espace étudiant</h1><p class="muted">Consultez votre carte, votre solde et l'historique des tickets.</p></div></div>
+                <div class="student-layout">
+                    <article class="surface student-card-panel">
+                        <div class="section-heading"><div><p class="eyebrow">CARTE RESTO</p><h2>Ma carte étudiant</h2></div><span class="protocol-tag">gRPC · connecté</span></div>
+                        <form id="student-lookup" class="inline-form">
+                            <label for="student-card-id"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#card"/></svg>Identifiant de carte</label>
+                            <div class="form-row"><input id="student-card-id" list="student-card-options" placeholder="Ex. C001" required autocomplete="off"><datalist id="student-card-options"></datalist><button class="button primary" type="submit"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#search"/></svg>Consulter</button></div>
+                        </form>
+                        <div id="student-card" class="student-card-display">
+                            <div class="student-card-top"><span class="card-logo"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#student"/></svg></span><span>FST SIDI BOUZID</span><span id="student-card-state" class="status-chip">Aucune carte</span></div>
+                            <div class="student-card-body"><div><small>TITULAIRE</small><strong id="student-name">Sélectionnez une carte</strong><small>NUMÉRO DE CARTE</small><strong id="student-card-number">—</strong></div><div id="student-qr" class="qr-code" aria-label="Code QR de la carte"></div></div>
+                            <div class="student-card-footer"><div><small>SOLDE DISPONIBLE</small><strong id="student-balance">— DT</strong></div><div class="ticket-count"><small>TICKETS DU JOUR</small><strong id="student-tickets">—</strong></div></div>
+                        </div>
+                        <div class="bon-appetit" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 29h23v10H13zM16 29a9 9 0 0 1-3-7 10 10 0 0 1 17-7 8 8 0 0 1 12 7c0 3-2 6-5 7M7 12v13m-4-13v5a4 4 0 0 0 8 0v-5m-4 9v14"/></svg><span>Bon appétit !</span></div>
+                        <p id="student-warning" class="inline-warning hidden"></p>
+                        <div id="student-result" class="feedback" aria-live="polite"></div>
+                        <form id="student-buy" class="purchase-row"><button id="buy-ticket" class="button primary" type="submit"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#buy"/></svg>Acheter un ticket <span id="ticket-price">0.200 DT</span></button><button id="replay-ticket" class="button secondary" type="button" disabled>Rejouer le dernier requestId</button></form>
+                    </article>
+                    <article class="surface history-card">
+                        <div class="section-heading"><div><p class="eyebrow">HISTORIQUE</p><h2>Mes achats récents</h2></div><span class="subtle">Données de cette session</span></div>
+                        <div class="table-scroll"><table><thead><tr><th>Ticket</th><th>Date</th><th>Montant</th><th>Solde après</th></tr></thead><tbody id="student-history"><tr><td colspan="4" class="empty-note">Consultez une carte pour afficher l'historique.</td></tr></tbody></table></div>
+                        <div class="menu-live"><span class="live-indicator"><i></i>Menu en direct</span><div id="student-menu" class="menu-content"><p class="empty-note">Aucun menu publié.</p></div></div>
+                    </article>
+                </div>
+                <article class="surface weekly-student-section">
+                    <div class="section-heading"><div><p class="eyebrow">À TABLE CETTE SEMAINE</p><h2>Menu de la semaine</h2></div><span class="protocol-tag"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#activity"/></svg>Mis à jour en direct</span></div>
+                    <div id="student-week-menu" class="weekly-student-grid" aria-live="polite"></div>
+                </article>
+            </section>
+
+            <section id="page-manager" class="page">
+                <div class="page-heading"><div><p class="eyebrow">ADMINISTRATION · RMI</p><h1>Espace gestionnaire</h1><p class="muted">Gérez les cartes, les recharges et le menu du restaurant.</p></div><span id="rmi-status" class="protocol-tag">RMI · vérification…</span></div>
+                <div class="quick-actions">
+                    <button class="action-card" data-manager-action="create" type="button"><span class="action-icon violet"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#create"/></svg></span><strong>Créer une carte</strong><small>Inscrire un étudiant</small><b>→</b></button>
+                    <button class="action-card" data-manager-action="recharge" type="button"><span class="action-icon blue"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#recharge"/></svg></span><strong>Recharger un solde</strong><small>Créditer une carte</small><b>→</b></button>
+                    <button class="action-card" data-manager-action="menu" type="button"><span class="action-icon pink"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#menu"/></svg></span><strong>Publier le menu</strong><small>Diffusion gRPC en direct</small><b>→</b></button>
+                    <button class="action-card" data-manager-action="sales" type="button"><span class="action-icon green"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#sales"/></svg></span><strong>Voir les ventes</strong><small>Rapport des 7 jours</small><b>→</b></button>
+                </div>
+                <article class="surface weekly-manager-section">
+                    <div class="section-heading"><div><p class="eyebrow">PLANIFICATION DU RESTAURANT</p><h2>Menu de la semaine</h2></div><span class="subtle">Du lundi au samedi</span></div>
+                    <div class="weekly-day-tabs" role="tablist" aria-label="Jour du menu">
+                        <button class="weekly-day-tab active" data-week-day="MONDAY" type="button">Lundi</button>
+                        <button class="weekly-day-tab" data-week-day="TUESDAY" type="button">Mardi</button>
+                        <button class="weekly-day-tab" data-week-day="WEDNESDAY" type="button">Mercredi</button>
+                        <button class="weekly-day-tab" data-week-day="THURSDAY" type="button">Jeudi</button>
+                        <button class="weekly-day-tab" data-week-day="FRIDAY" type="button">Vendredi</button>
+                        <button class="weekly-day-tab" data-week-day="SATURDAY" type="button">Samedi</button>
+                    </div>
+                    <div class="weekly-panels">
+                        <section class="weekly-day-panel active" data-week-panel="MONDAY">
+                            <label class="weekly-field-label">Plat du jour<input data-week-title="MONDAY" maxlength="100" placeholder="Ex. Pâtes au fromage"></label>
+                            <label class="weekly-field-label">Description <span>(facultative)</span><textarea data-week-description="MONDAY" maxlength="300" rows="2" placeholder="Accompagnement, dessert..."></textarea></label>
+                            <div class="weekly-image-row"><label class="week-drop-zone" data-week-drop="MONDAY"><input data-week-file="MONDAY" type="file" accept="image/jpeg,image/png,image/webp"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#menu"/></svg><strong>Déposer une photo ici</strong><span>ou choisir une image · JPG, PNG, WebP · 2 Mo max.</span></label><div class="weekly-preview-wrap"><img data-week-preview="MONDAY" alt="Aperçu du menu du lundi"><span data-week-preview-empty="MONDAY">Aperçu du plat</span></div></div>
+                            <div class="week-gallery"><span>Choisir une photo</span><div><button type="button" data-week-gallery="MONDAY" data-image="/assets/img/plat-1.jpg"><img src="/assets/img/plat-1.jpg" alt=""><span>Photo 1</span></button><button type="button" data-week-gallery="MONDAY" data-image="/assets/img/plat-2.jpg"><img src="/assets/img/plat-2.jpg" alt=""><span>Photo 2</span></button><button type="button" data-week-gallery="MONDAY" data-image="/assets/img/plat-3.jpg"><img src="/assets/img/plat-3.jpg" alt=""><span>Photo 3</span></button><button type="button" data-week-gallery="MONDAY" data-image="/assets/img/plat-4.jpg"><img src="/assets/img/plat-4.jpg" alt=""><span>Photo 4</span></button></div></div>
+                            <div class="weekly-form-actions"><button class="button primary" type="button" data-week-save="MONDAY">Enregistrer</button><button class="button secondary" type="button" data-week-clear="MONDAY">Effacer</button></div>
+                        </section>
+                        <section class="weekly-day-panel" data-week-panel="TUESDAY">
+                            <label class="weekly-field-label">Plat du jour<input data-week-title="TUESDAY" maxlength="100" placeholder="Ex. Pâtes au fromage"></label>
+                            <label class="weekly-field-label">Description <span>(facultative)</span><textarea data-week-description="TUESDAY" maxlength="300" rows="2" placeholder="Accompagnement, dessert..."></textarea></label>
+                            <div class="weekly-image-row"><label class="week-drop-zone" data-week-drop="TUESDAY"><input data-week-file="TUESDAY" type="file" accept="image/jpeg,image/png,image/webp"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#menu"/></svg><strong>Déposer une photo ici</strong><span>ou choisir une image · JPG, PNG, WebP · 2 Mo max.</span></label><div class="weekly-preview-wrap"><img data-week-preview="TUESDAY" alt="Aperçu du menu du mardi"><span data-week-preview-empty="TUESDAY">Aperçu du plat</span></div></div>
+                            <div class="week-gallery"><span>Choisir une photo</span><div><button type="button" data-week-gallery="TUESDAY" data-image="/assets/img/plat-1.jpg"><img src="/assets/img/plat-1.jpg" alt=""><span>Photo 1</span></button><button type="button" data-week-gallery="TUESDAY" data-image="/assets/img/plat-2.jpg"><img src="/assets/img/plat-2.jpg" alt=""><span>Photo 2</span></button><button type="button" data-week-gallery="TUESDAY" data-image="/assets/img/plat-3.jpg"><img src="/assets/img/plat-3.jpg" alt=""><span>Photo 3</span></button><button type="button" data-week-gallery="TUESDAY" data-image="/assets/img/plat-4.jpg"><img src="/assets/img/plat-4.jpg" alt=""><span>Photo 4</span></button></div></div>
+                            <div class="weekly-form-actions"><button class="button primary" type="button" data-week-save="TUESDAY">Enregistrer</button><button class="button secondary" type="button" data-week-clear="TUESDAY">Effacer</button></div>
+                        </section>
+                        <section class="weekly-day-panel" data-week-panel="WEDNESDAY">
+                            <label class="weekly-field-label">Plat du jour<input data-week-title="WEDNESDAY" maxlength="100" placeholder="Ex. Pâtes au fromage"></label>
+                            <label class="weekly-field-label">Description <span>(facultative)</span><textarea data-week-description="WEDNESDAY" maxlength="300" rows="2" placeholder="Accompagnement, dessert..."></textarea></label>
+                            <div class="weekly-image-row"><label class="week-drop-zone" data-week-drop="WEDNESDAY"><input data-week-file="WEDNESDAY" type="file" accept="image/jpeg,image/png,image/webp"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#menu"/></svg><strong>Déposer une photo ici</strong><span>ou choisir une image · JPG, PNG, WebP · 2 Mo max.</span></label><div class="weekly-preview-wrap"><img data-week-preview="WEDNESDAY" alt="Aperçu du menu du mercredi"><span data-week-preview-empty="WEDNESDAY">Aperçu du plat</span></div></div>
+                            <div class="week-gallery"><span>Choisir une photo</span><div><button type="button" data-week-gallery="WEDNESDAY" data-image="/assets/img/plat-1.jpg"><img src="/assets/img/plat-1.jpg" alt=""><span>Photo 1</span></button><button type="button" data-week-gallery="WEDNESDAY" data-image="/assets/img/plat-2.jpg"><img src="/assets/img/plat-2.jpg" alt=""><span>Photo 2</span></button><button type="button" data-week-gallery="WEDNESDAY" data-image="/assets/img/plat-3.jpg"><img src="/assets/img/plat-3.jpg" alt=""><span>Photo 3</span></button><button type="button" data-week-gallery="WEDNESDAY" data-image="/assets/img/plat-4.jpg"><img src="/assets/img/plat-4.jpg" alt=""><span>Photo 4</span></button></div></div>
+                            <div class="weekly-form-actions"><button class="button primary" type="button" data-week-save="WEDNESDAY">Enregistrer</button><button class="button secondary" type="button" data-week-clear="WEDNESDAY">Effacer</button></div>
+                        </section>
+                        <section class="weekly-day-panel" data-week-panel="THURSDAY">
+                            <label class="weekly-field-label">Plat du jour<input data-week-title="THURSDAY" maxlength="100" placeholder="Ex. Pâtes au fromage"></label>
+                            <label class="weekly-field-label">Description <span>(facultative)</span><textarea data-week-description="THURSDAY" maxlength="300" rows="2" placeholder="Accompagnement, dessert..."></textarea></label>
+                            <div class="weekly-image-row"><label class="week-drop-zone" data-week-drop="THURSDAY"><input data-week-file="THURSDAY" type="file" accept="image/jpeg,image/png,image/webp"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#menu"/></svg><strong>Déposer une photo ici</strong><span>ou choisir une image · JPG, PNG, WebP · 2 Mo max.</span></label><div class="weekly-preview-wrap"><img data-week-preview="THURSDAY" alt="Aperçu du menu du jeudi"><span data-week-preview-empty="THURSDAY">Aperçu du plat</span></div></div>
+                            <div class="week-gallery"><span>Choisir une photo</span><div><button type="button" data-week-gallery="THURSDAY" data-image="/assets/img/plat-1.jpg"><img src="/assets/img/plat-1.jpg" alt=""><span>Photo 1</span></button><button type="button" data-week-gallery="THURSDAY" data-image="/assets/img/plat-2.jpg"><img src="/assets/img/plat-2.jpg" alt=""><span>Photo 2</span></button><button type="button" data-week-gallery="THURSDAY" data-image="/assets/img/plat-3.jpg"><img src="/assets/img/plat-3.jpg" alt=""><span>Photo 3</span></button><button type="button" data-week-gallery="THURSDAY" data-image="/assets/img/plat-4.jpg"><img src="/assets/img/plat-4.jpg" alt=""><span>Photo 4</span></button></div></div>
+                            <div class="weekly-form-actions"><button class="button primary" type="button" data-week-save="THURSDAY">Enregistrer</button><button class="button secondary" type="button" data-week-clear="THURSDAY">Effacer</button></div>
+                        </section>
+                        <section class="weekly-day-panel" data-week-panel="FRIDAY">
+                            <label class="weekly-field-label">Plat du jour<input data-week-title="FRIDAY" maxlength="100" placeholder="Ex. Pâtes au fromage"></label>
+                            <label class="weekly-field-label">Description <span>(facultative)</span><textarea data-week-description="FRIDAY" maxlength="300" rows="2" placeholder="Accompagnement, dessert..."></textarea></label>
+                            <div class="weekly-image-row"><label class="week-drop-zone" data-week-drop="FRIDAY"><input data-week-file="FRIDAY" type="file" accept="image/jpeg,image/png,image/webp"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#menu"/></svg><strong>Déposer une photo ici</strong><span>ou choisir une image · JPG, PNG, WebP · 2 Mo max.</span></label><div class="weekly-preview-wrap"><img data-week-preview="FRIDAY" alt="Aperçu du menu du vendredi"><span data-week-preview-empty="FRIDAY">Aperçu du plat</span></div></div>
+                            <div class="week-gallery"><span>Choisir une photo</span><div><button type="button" data-week-gallery="FRIDAY" data-image="/assets/img/plat-1.jpg"><img src="/assets/img/plat-1.jpg" alt=""><span>Photo 1</span></button><button type="button" data-week-gallery="FRIDAY" data-image="/assets/img/plat-2.jpg"><img src="/assets/img/plat-2.jpg" alt=""><span>Photo 2</span></button><button type="button" data-week-gallery="FRIDAY" data-image="/assets/img/plat-3.jpg"><img src="/assets/img/plat-3.jpg" alt=""><span>Photo 3</span></button><button type="button" data-week-gallery="FRIDAY" data-image="/assets/img/plat-4.jpg"><img src="/assets/img/plat-4.jpg" alt=""><span>Photo 4</span></button></div></div>
+                            <div class="weekly-form-actions"><button class="button primary" type="button" data-week-save="FRIDAY">Enregistrer</button><button class="button secondary" type="button" data-week-clear="FRIDAY">Effacer</button></div>
+                        </section>
+                        <section class="weekly-day-panel" data-week-panel="SATURDAY">
+                            <label class="weekly-field-label">Plat du jour<input data-week-title="SATURDAY" maxlength="100" placeholder="Ex. Pâtes au fromage"></label>
+                            <label class="weekly-field-label">Description <span>(facultative)</span><textarea data-week-description="SATURDAY" maxlength="300" rows="2" placeholder="Accompagnement, dessert..."></textarea></label>
+                            <div class="weekly-image-row"><label class="week-drop-zone" data-week-drop="SATURDAY"><input data-week-file="SATURDAY" type="file" accept="image/jpeg,image/png,image/webp"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#menu"/></svg><strong>Déposer une photo ici</strong><span>ou choisir une image · JPG, PNG, WebP · 2 Mo max.</span></label><div class="weekly-preview-wrap"><img data-week-preview="SATURDAY" alt="Aperçu du menu du samedi"><span data-week-preview-empty="SATURDAY">Aperçu du plat</span></div></div>
+                            <div class="week-gallery"><span>Choisir une photo</span><div><button type="button" data-week-gallery="SATURDAY" data-image="/assets/img/plat-1.jpg"><img src="/assets/img/plat-1.jpg" alt=""><span>Photo 1</span></button><button type="button" data-week-gallery="SATURDAY" data-image="/assets/img/plat-2.jpg"><img src="/assets/img/plat-2.jpg" alt=""><span>Photo 2</span></button><button type="button" data-week-gallery="SATURDAY" data-image="/assets/img/plat-3.jpg"><img src="/assets/img/plat-3.jpg" alt=""><span>Photo 3</span></button><button type="button" data-week-gallery="SATURDAY" data-image="/assets/img/plat-4.jpg"><img src="/assets/img/plat-4.jpg" alt=""><span>Photo 4</span></button></div></div>
+                            <div class="weekly-form-actions"><button class="button primary" type="button" data-week-save="SATURDAY">Enregistrer</button><button class="button secondary" type="button" data-week-clear="SATURDAY">Effacer</button></div>
+                        </section>
+                    </div>
+                </article>
+                <div class="content-grid manager-grid">
+                    <article class="surface chart-card"><div class="section-heading"><div><p class="eyebrow">RAPPORT DE VENTE</p><h2>Chiffre d'affaires · 7 jours</h2></div></div><div class="chart-wrap"><canvas id="manager-chart" aria-label="Graphique du chiffre d'affaires"></canvas></div></article>
+                    <article class="surface alerts-card"><div class="section-heading"><div><p class="eyebrow">CALLBACKS RMI</p><h2>Dernières alertes</h2></div><button id="toggle-alerts" class="small-button" type="button">Se désabonner</button></div><div id="manager-alerts" class="activity-feed"><p class="empty-note">Aucune alerte reçue.</p></div></article>
+                </div>
+                <article class="surface"><div class="section-heading"><div><p class="eyebrow">REGISTRE</p><h2>Cartes enregistrées</h2></div><span id="manager-card-count" class="count-chip">0 carte</span></div><div class="table-scroll"><table><thead><tr><th>Carte</th><th>Étudiant</th><th>Solde</th><th>Achetés aujourd'hui</th><th>Disponibles</th></tr></thead><tbody id="manager-cards"></tbody></table></div></article>
+            </section>
+
+            <section id="page-turnstile" class="page">
+                <div class="page-heading"><div><p class="eyebrow">CONTRÔLE D'ACCÈS · TCP / UDP</p><h1>Espace tourniquet</h1><p class="muted">Surveillance des heartbeats et test du protocole TCP.</p></div></div>
+                <div id="turnstile-cards" class="turnstile-grid large"></div>
+                <div class="service-strip"><span><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#turnstile"/></svg>TCP <b id="tcp-indicator" class="service-state">Vérification</b></span><span><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#wifi"/></svg>UDP <b id="udp-indicator" class="service-state">Vérification</b></span><span><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#manager"/></svg>RMI <b id="rmi-indicator" class="service-state">Vérification</b></span><span><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#student"/></svg>gRPC <b id="grpc-indicator" class="service-state">Vérification</b></span></div>
+                <div class="content-grid">
+                    <article class="surface">                    <div class="section-heading"><div><p class="eyebrow">PROTOCOLE TCP</p><h2>Simuler un passage</h2></div><span class="protocol-tag"><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#wifi"/></svg>UTF-8 · PASSAGE &lt;carte&gt;</span></div>
+                        <form id="turnstile-form" class="form-stack">
+                            <label for="turnstile-card-id">Carte à valider</label><input id="turnstile-card-id" list="student-card-options" placeholder="Ex. C001" required>
+                            <label for="turnstile-command">Commande brute <span class="subtle">(facultatif, tester COMMANDE_INVALIDE)</span></label><input id="turnstile-command" placeholder="Laissez vide pour PASSAGE &lt;carte&gt;">
+                            <div class="form-row"><button class="button primary" type="submit">Envoyer la commande</button><button id="invalid-command" class="button secondary" type="button">Tester commande invalide</button></div>
+                        </form><div id="turnstile-result" class="feedback" aria-live="polite"></div>
+                    </article>
+                    <article class="surface"><div class="section-heading"><div><p class="eyebrow">HISTORIQUE TCP</p><h2>Derniers passages</h2></div></div><div id="passage-history" class="activity-feed"><p class="empty-note">Aucun passage enregistré.</p></div></article>
+                </div>
+            </section>
+
+            <section id="page-loadtest" class="page">
+                <div class="page-heading"><div><p class="eyebrow">DÉFI D4 · SUPERVISION</p><h1>Test de charge</h1><p class="muted">500 requêtes gRPC concurrentes exécutées sur threads virtuels Java 21.</p></div></div>
+                <article class="surface load-card"><div class="load-head"><div><p class="eyebrow">BENCHMARK RÉPARTI</p><h2>Concurrence &amp; cohérence comptable</h2><p class="muted">Mesure les achats, les rejets Lmax, les rejeux A5 et la latence réelle.</p></div><button id="run-loadtest" class="button primary" type="button">Lancer le test</button></div>
+                    <div class="progress-label"><span id="load-status">Prêt à lancer</span><strong id="load-percent">0%</strong></div><div class="progress-track"><span id="load-progress"></span></div>
+                    <div class="chart-wrap load-chart-wrap"><canvas id="load-chart" aria-label="Progression du test de charge"></canvas></div>
+                    <div id="load-results" class="stats-grid load-results"><div class="empty-note">Les résultats apparaîtront à la fin du test.</div></div><div id="load-consistency" class="feedback"></div>
+                </article>
+                <div class="content-grid supervision-grid">
+                    <article class="surface"><div class="section-heading"><div><p class="eyebrow">JVM</p><h2>Ressources système</h2></div><span class="availability-gauge"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge-track" cx="50" cy="50" r="43"/><circle class="gauge-value" cx="50" cy="50" r="43"/></svg><span id="availability-value" class="availability-value">—%</span></span></div>
+                        <div class="metric-row cpu-metric"><span><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#cpu"/></svg>Charge CPU</span><strong id="cpu-value">—</strong></div><div class="meter"><i id="cpu-meter"></i></div>
+                        <div class="metric-row memory-metric"><span><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#memory"/></svg>Mémoire JVM</span><strong id="memory-value">—</strong></div><div class="meter"><i id="memory-meter"></i></div>
+                        <div class="metric-row network-metric"><span><svg aria-hidden="true"><use href="/assets/icons/icon-sprite.svg#network"/></svg>Interfaces réseau actives</span><strong id="network-value">—</strong></div><p class="subtle">Statut réseau des interfaces disponibles sur l'hôte.</p>
+                    </article>
+                    <article class="surface"><div class="section-heading"><div><p class="eyebrow">DISPONIBILITÉ</p><h2>Services connectés</h2></div></div><div id="service-list" class="service-list"></div><p class="subtle">Jauge calculée à partir des réponses réelles HTTP, gRPC, RMI, TCP et UDP.</p></article>
+                </div>
+            </section>
+
+            <section id="page-settings" class="page">
+                <div class="page-heading"><div><p class="eyebrow">CONFIGURATION</p><h1>Paramètres du serveur</h1><p class="muted">Valeurs chargées depuis la configuration active de RestoU Connect.</p></div></div>
+                <article class="surface"><div class="section-heading"><div><p class="eyebrow">CONFIGURATION ACTIVE</p><h2>Paramètres métier &amp; réseau</h2></div><span class="protocol-tag">Lecture seule</span></div><div id="settings-grid" class="settings-grid"></div></article>
+                <article class="surface settings-theme"><div><p class="eyebrow">APPARENCE</p><h2>Thème de l'interface</h2><p class="muted">Votre préférence est enregistrée dans ce navigateur.</p></div><button id="settings-theme-toggle" class="button secondary" type="button">Basculer le thème</button></article>
+                <article class="surface"><div class="section-heading"><div><p class="eyebrow">LANGUE</p><h2>Langue de l'interface</h2></div><span class="count-chip">Français</span></div><p class="muted">La langue est fixée au français.</p></article>
+            </section>
+
+            <section id="page-about" class="page">
+                <div class="about-hero surface"><span class="brand-mark about-mark"><svg viewBox="0 0 42 42"><path d="M21 3 38 13v16L21 39 4 29V13L21 3Z"/><path d="M14 15h14M14 21h14M14 27h8"/></svg></span><p class="eyebrow">SMART CAMPUS DINING</p><h1>RestoU Connect</h1><p>Une expérience de restauration universitaire plus simple, connectée et fiable.</p></div>
+                <div class="content-grid about-grid"><article class="surface"><p class="eyebrow">ÉQUIPE PROJET</p><h2>Yosra Elkamel &amp; Emna Ben Bouali</h2><p class="muted">FST Sidi Bouzid · Année universitaire 2026–2027</p></article><article class="surface"><p class="eyebrow">TECHNOLOGIES</p><h2>Java 21 · Maven</h2><p class="muted">gRPC &amp; Protocol Buffers · Java RMI · TCP/UDP · HTML, CSS et JavaScript</p></article></div>
+            </section>
+        </main>
+        <footer class="footer">RestoU Connect <span>·</span> FST Sidi Bouzid <span>·</span> 2026–2027</footer>
+    </div>
+</div>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+<dialog id="manager-dialog" class="modal">
+    <div class="modal-header"><div><p class="eyebrow">GESTIONNAIRE · RMI</p><h2 id="modal-title">Action</h2></div><button id="close-modal" class="icon-button" type="button" aria-label="Fermer">×</button></div>
+    <form id="create-card-form" class="form-stack modal-form hidden">
+        <label for="new-card-id">Identifiant de carte</label><input id="new-card-id" required maxlength="32" placeholder="Ex. C003">
+        <label for="new-card-name">Nom de l'étudiant</label><input id="new-card-name" required maxlength="100" placeholder="Nom complet">
+        <label for="new-card-balance">Solde initial (DT)</label><input id="new-card-balance" type="number" step="0.001" min="0" value="0.000" required>
+        <button class="button primary" type="submit">Créer la carte</button>
+    </form>
+    <form id="recharge-form" class="form-stack modal-form hidden">
+        <label for="recharge-card-id">Carte à recharger</label><input id="recharge-card-id" list="student-card-options" required placeholder="Ex. C001">
+        <label for="recharge-amount">Montant à ajouter (DT)</label><input id="recharge-amount" type="number" min="0.001" step="0.001" required placeholder="1.000">
+        <button class="button primary" type="submit">Confirmer la recharge</button>
+    </form>
+    <form id="menu-form" class="form-stack modal-form hidden">
+        <label for="menu-starter">Entrée</label><input id="menu-starter" required maxlength="120">
+        <label for="menu-main">Plat principal</label><input id="menu-main" required maxlength="120">
+        <label for="menu-dessert">Dessert</label><input id="menu-dessert" required maxlength="120">
+        <button class="button primary" type="submit">Publier le menu</button>
+    </form>
+    <div id="sales-modal" class="modal-form hidden"><p id="sales-modal-summary" class="muted"></p><div class="table-scroll"><table><thead><tr><th>Jour</th><th>Tickets</th><th>Ventes</th></tr></thead><tbody id="sales-modal-body"></tbody></table></div></div>
+</dialog>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>
